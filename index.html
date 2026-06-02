@@ -1,26 +1,128 @@
-<!DOCTYPE html>
-<html lang="zh">
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>F12 on Pad</title>
+<title>Android Debug 工具包</title>
 <style>
-  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #f5f5f5; }
-  a.bookmarklet { display: inline-block; padding: 16px 32px; background: #4CAF50; color: #fff; text-decoration: none; border-radius: 8px; font-size: 1.2rem; margin-bottom: 24px; }
-  pre { background: #222; color: #eee; padding: 16px; border-radius: 8px; max-width: 90vw; overflow-x: auto; font-size: 0.85rem; }
-  button { margin-top: 12px; padding: 8px 20px; cursor: pointer; }
-  p { color: #555; font-size: 0.9rem; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0f172a;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 40px 32px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+  }
+  .avatar {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 32px;
+  }
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #f1f5f9;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    transition: transform 0.15s, opacity 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .link-btn:hover { transform: scale(1.02); opacity: 0.9; }
+  .link-btn:active { transform: scale(0.98); }
+  .icon { font-size: 1.4rem; min-width: 28px; text-align: center; }
+  .label { flex: 1; text-align: left; }
+  .desc { font-size: 0.75rem; font-weight: 400; color: rgba(255,255,255,0.65); }
+
+  .btn-green  { background: #16a34a; }
+  .btn-red    { background: #dc2626; }
+  .btn-blue   { background: #2563eb; }
+  .btn-purple { background: #7c3aed; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #334155;
+    margin: 20px 0;
+  }
+  .footer {
+    font-size: 0.75rem;
+    color: #475569;
+    margin-top: 24px;
+  }
 </style>
 </head>
 <body>
-<h2>F12 on Pad (Eruda)</h2>
-<p>把下面的連結拖到書籤列，或點一下複製程式碼。</p>
+<div class="card">
+  <div class="avatar">🔧</div>
+  <h1>Android Debug 工具包</h1>
+  <p class="subtitle">客戶端現場操作資源</p>
 
-<a class="bookmarklet" href="javascript:(function(){var script=document.createElement('script');script.src='//cdn.jsdelivr.net/npm/eruda';document.body.appendChild(script);script.onload=function(){eruda.init()}})();">
-  ▶ 拖我到書籤列
-</a>
+  <!-- 下載 bat -->
+  <a class="link-btn btn-green" href="platform-tools-latest-windows.zip" download>
+    <span class="icon">📦</span>
+    <span class="label">
+      下載工具包（.zip）
+      <div class="desc">含 adb.exe 與啟動偵錯連線.bat</div>
+    </span>
+  </a>
 
-<pre id="code">javascript:(function(){var script=document.createElement('script');script.src='//cdn.jsdelivr.net/npm/eruda';document.body.appendChild(script);script.onload=function(){eruda.init()}})();</pre>
-<button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent).then(()=>this.textContent='✅ 已複製！').catch(()=>alert('請手動複製'))">📋 複製程式碼</button>
+  <!-- YouTube 教學 -->
+  <a class="link-btn btn-red" href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" target="_blank">
+    <span class="icon">▶️</span>
+    <span class="label">
+      YouTube 操作教學影片
+      <div class="desc">3 分鐘快速上手</div>
+    </span>
+  </a>
+
+  <!-- SharePoint 圖文教學 -->
+  <a class="link-btn btn-blue" href="https://YOUR_SHAREPOINT_LINK" target="_blank">
+    <span class="icon">📄</span>
+    <span class="label">
+      圖文操作說明（SharePoint）
+      <div class="desc">完整步驟截圖版</div>
+    </span>
+  </a>
+
+  <hr class="divider">
+
+  <!-- Eruda bookmarklet -->
+  <a class="link-btn btn-purple" href="javascript:(function(){var s=document.createElement('script');s.src='//cdn.jsdelivr.net/npm/eruda';document.body.appendChild(s);s.onload=function(){eruda.init()}})();">
+    <span class="icon">🛠️</span>
+    <span class="label">
+      Eruda 書籤（拖到書籤列）
+      <div class="desc">平板無線開啟 DevTools</div>
+    </span>
+  </a>
+
+  <p class="footer">如有問題請聯繫工程師｜v1.0</p>
+</div>
 </body>
 </html>
