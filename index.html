@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -45,6 +45,7 @@
     cursor: pointer;
     border: none;
     color: #fdfaf6;
+    text-align: left;
   }
   .link-btn:hover  { transform: scale(1.02); box-shadow: 0 4px 16px rgba(80,40,10,0.18); }
   .link-btn:active { transform: scale(0.98); }
@@ -57,6 +58,8 @@
   .btn-brown  { background: #7a4a2a; }
   .btn-red    { background: #b85535; }
   .btn-blue   { background: #3d6b8a; }
+  .btn-purple { background: #6b4a8a; }
+  .btn-teal   { background: #3a7a72; }
 
   .divider { border: none; border-top: 1px solid #e0d5c5; margin: 8px 0 20px; }
   .section-label {
@@ -68,6 +71,76 @@
     margin-bottom: 12px;
   }
   .footer { font-size: 0.75rem; color: #b89a80; margin-top: 28px; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40,20,0,0.45);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fdfaf6;
+    border-radius: 16px;
+    padding: 28px 24px;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(40,20,0,0.22);
+    text-align: center;
+  }
+  .modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2e1f0f;
+    margin-bottom: 8px;
+  }
+  .modal-desc {
+    font-size: 0.82rem;
+    color: #7a5a3a;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .modal-url {
+    background: #f0e8dc;
+    border: 1px solid #d5c5b0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: "Courier New", monospace;
+    font-size: 0.88rem;
+    color: #3b2a1a;
+    word-break: break-all;
+    margin-bottom: 16px;
+    cursor: text;
+    user-select: all;
+  }
+  .modal-copy-btn {
+    background: #6b4a8a;
+    color: #fdfaf6;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 10px;
+    transition: opacity 0.15s;
+  }
+  .modal-copy-btn:hover { opacity: 0.88; }
+  .modal-copy-btn.copied { background: #5c7a4a; }
+  .modal-close {
+    font-size: 0.8rem;
+    color: #b89a80;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+  }
 </style>
 </head>
 <body>
@@ -87,17 +160,28 @@
   </a>
 
   <hr class="divider">
+  <div class="section-label">連線工具</div>
+
+  <button class="link-btn btn-purple" onclick="openInspectModal()">
+    <span class="icon">🔍</span>
+    <span class="label">
+      chrome://inspect/#devices
+      <div class="desc">點此複製網址，貼到 Chrome 網址列開啟</div>
+    </span>
+  </button>
+
+  <hr class="divider">
   <div class="section-label">教學資源</div>
 
-  <a class="link-btn btn-red" href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" target="_blank">
+  <a class="link-btn btn-red" href="https://www.youtube.com/watch?v=-HH0NE-N8FM" target="_blank">
     <span class="icon">▶️</span>
     <span class="label">
       YouTube 操作教學影片
-      <div class="desc">逐步示範，3 分鐘快速上手</div>
+      <div class="desc">逐步示範，快速上手</div>
     </span>
   </a>
 
-  <a class="link-btn btn-blue" href="https://YOUR_SHAREPOINT_LINK" target="_blank">
+  <a class="link-btn btn-blue" href="https://hcmta-my.sharepoint.com/:b:/g/personal/sally_hsieh_thinkcloud_com_tw/IQD8m7NOiQSiQYCS0UJNLaJDASUlD7zDrzyfM4hXEY7ACnQ?e=iXMGeW" target="_blank">
     <span class="icon">📄</span>
     <span class="label">
       圖文操作說明（SharePoint）
@@ -105,7 +189,50 @@
     </span>
   </a>
 
-  <p class="footer">如有問題請聯繫工程師｜v1.0</p>
+  <a class="link-btn btn-teal" href="manual.html">
+    <span class="icon">📖</span>
+    <span class="label">
+      AI寫的文字版手冊也可以參考
+      <div class="desc">完整文字說明，隨時可跳回此頁</div>
+    </span>
+  </a>
+
+  <p class="footer">如有問題請聯繫工程師｜v1.1</p>
 </div>
+
+<!-- chrome://inspect 複製視窗 -->
+<div class="modal-overlay" id="inspectModal" onclick="closeIfOverlay(event)">
+  <div class="modal-box">
+    <div class="modal-title">🔍 開啟遠端偵錯介面</div>
+    <div class="modal-desc">
+      複製下方網址，貼到電腦 Chrome 的網址列後按 Enter
+    </div>
+    <div class="modal-url" id="inspectUrl">chrome://inspect/#devices</div>
+    <button class="modal-copy-btn" id="copyBtn" onclick="copyUrl()">複製網址</button>
+    <button class="modal-close" onclick="closeInspectModal()">關閉</button>
+  </div>
+</div>
+
+<script>
+  function openInspectModal() {
+    document.getElementById('inspectModal').classList.add('open');
+  }
+  function closeInspectModal() {
+    document.getElementById('inspectModal').classList.remove('open');
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '複製網址';
+    btn.classList.remove('copied');
+  }
+  function closeIfOverlay(e) {
+    if (e.target === document.getElementById('inspectModal')) closeInspectModal();
+  }
+  function copyUrl() {
+    navigator.clipboard.writeText('chrome://inspect/#devices').then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '已複製！貼到 Chrome 網址列 ✓';
+      btn.classList.add('copied');
+    });
+  }
+</script>
 </body>
 </html>
